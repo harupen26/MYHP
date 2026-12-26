@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data: blob:; media-src blob:; frame-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Private Lab | Haruki L. Yasui</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:#f8faf9;color:var(--primary-color)}
+a,button,input{font:inherit}
+main,header{max-width:1192px;margin:auto;padding:0 24px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:80px;border-bottom:1px solid var(--border-color)}
+nav{font-weight:600;font-size:14px}
+button{cursor:pointer;border:none;color:inherit;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1c886e;outline-offset:3px}
+#lock{border:1px solid #bdcbca;border-radius:7px;padding:6px 13px}
+#gate{max-width:396px;margin:clamp(46px,13vh,146px) auto 0}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12px;color:#106658;margin-bottom:8px}
+h1{font-size:clamp(36px,5vw,46px);line-height:1.15}
+#gate p:not(.kicker){color:#4d6268;font-size:14px}
+#gate form{margin:25px 0 0}
+label{display:block;font-size:14px;font-weight:600}
+input,#enter{display:block;width:100%;padding:12px 14px;border-radius:8px}
+input{border:1px solid #b3c1c2;background:white;margin:6px 0 14px}
+#enter{color:white;background:#203c49;font-weight:600}
+#enter:disabled{opacity:.67}
+#gate #status{margin:14px 0;color:#913915;min-height:2em}
+#library{padding:44px 0}
+#library h1{margin-bottom:12px}
+.portfolio-type{color:#136759}
+.portfolio-image{display:block}
+.portfolio-desc{color:#3f5159}
+.portfolio-card-link:focus-visible{outline-offset:-4px}
+#viewer{background:white;position:fixed;inset:0;display:flex;flex-direction:column}
+.line{padding:9px 14px;gap:10px;border-bottom:1px solid #dce1e1;font-size:14px;padding-top:max(10px,env(safe-area-inset-top))}
+.line button{font-weight:650;min-height:34px;padding:2px 6px;flex-shrink:0}
+.line strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-family:var(--font-heading);font-size:17px}
+#stage{min-height:0;flex:1}
+iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:640px){main,header{padding:0 16px}header{height:68px}#library{padding:30px 0}.line{padding-left:6px;padding-right:6px}}
+</style>
+</head>
+<body class="portfolio-page">
+<header><a class="logo-text" href="../index.html">HLY</a>
+<nav><a href="../portfolio.html">Portfolio</a><button type="button" id="lock" hidden>Lock</button></nav></header>
+<main>
+<section id="gate">
+<p class="kicker">Haruki L. Yasui</p>
+<h1>Private Lab</h1>
+<p id="intro">Enter your password to view the prototypes.</p>
+<form id="unlock" method="post" autocomplete="on">
+<input type="text" hidden autocomplete="username" value="Private Lab">
+<label for="password">Password</label>
+<input type="password" id="password" autocomplete="current-password" inputmode="numeric" required>
+<button id="enter">Unlock Lab</button>
+<p role="status" id="status"></p>
+</form></section>
+<section id="library" hidden>
+<p class="kicker">Private Lab</p><h1>Prototypes</h1>
+<div class="portfolio-grid" id="cards"></div></section>
+<section id="viewer" hidden>
+<div class="line"><button id="back" type="button">← Lab</button><strong id="appTitle"></strong><button id="relock" type="button">Lock</button></div>
+<div id="stage"></div></section>
+</main>
+<script src="lab.js"></script>
+</body></html>
